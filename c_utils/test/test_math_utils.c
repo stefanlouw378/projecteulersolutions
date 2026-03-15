@@ -13,5 +13,6 @@ int main() {
     TEST_LOG(64, "%i", pow_mod, 1234, 777, 420);
     TEST_LOG(1969, "%i", pow_mod, 999999, 999999, 5555);
 
+    printf("math_utils tests done\n");
     return 0;
 }

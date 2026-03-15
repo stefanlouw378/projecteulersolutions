@@ -3,6 +3,7 @@
 #include "bool_array.h"
 
 int main(){
+    int failed = 0;
     bool t = false;
     bool* out = &t;
 
@@ -33,6 +34,8 @@ int main(){
         printf("15 out of range Failed\n");
     if (ba_get(arr, 10, out) != OUT_OF_RANGE)
         printf("10 out of range Failed\n");
+
+    printf("bool_array tests done\n");
 
     return 0;
 }
