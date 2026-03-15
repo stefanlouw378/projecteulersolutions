@@ -1,5 +1,4 @@
 #include <math.h>
-#include <stdio.h>
 
 // Effecient modulo exponentiation
 int pow_mod(int base, int power, int mod) {
