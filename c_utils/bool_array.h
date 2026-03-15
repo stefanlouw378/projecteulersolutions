@@ -1,6 +1,7 @@
 #ifndef BOOL_ARRAY_H
 
 #define BOOL_ARRAY_H
+#include <stdbool.h>
 
 typedef struct {
     int size;
