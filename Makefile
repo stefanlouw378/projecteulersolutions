@@ -16,7 +16,7 @@ build_utils: $(OBJ)
 
 TDIR := bin/test
 TESTS := test_math_utils test_bool_array
-TOBJ := $(patsubst %,$(TDIR)/%,$(TESTS).test)
+TOBJ := $(patsubst %,$(TDIR)/%.test,$(TESTS))
 
 $(TDIR)/%.test: c_utils/test/%.c $(OBJ)
 	$(CC) -o $@ $< $(CFLAGS) $(OBJ)
