@@ -1,11 +1,10 @@
 CC := gcc
-# CFLAGS := -Werror -Wall -Wextra -Wpedantic -Ic_include/
 IDIR := c_include
-CFLAGS := -I$(IDIR)
+CFLAGS := -I$(IDIR) # -Werror -Wall -Wextra -Wpedantic
 
 .PHONY := build_utils test_utils $(TESTS) clean
 
-ODIR := build
+ODIR := bin/build
 _OBJ := math_utils.o bool_array.o primes/esieve.o primes/primetest.o
 OBJ := $(patsubst %,$(ODIR)/%,$(_OBJ))
 
@@ -15,7 +14,7 @@ $(ODIR)/%.o: c_utils/%.c $(IDIR)/*.h
 build_utils: $(OBJ)
 
 TDIR := bin/test
-TESTS := test_math_utils test_bool_array
+TESTS := test_math_utils test_bool_array test_primetest
 TOBJ := $(patsubst %,$(TDIR)/%.test,$(TESTS))
 
 $(TDIR)/%.test: c_utils/test/%.c $(OBJ)
@@ -26,5 +25,11 @@ $(TESTS): %: $(TDIR)/%.test
 
 test_utils: $(TESTS)
 
+p%: bin/problem%
+	$<
+
+bin/problem%: problem%/main.c $(OBJ)
+	$(CC) -o $@ $< $(CFLAGS) $(OBJ)
+
 clean:
-	rm build/*.o bin/*
+	rm bin/* bin/build/* bin/build/primes/* bin/test/*
