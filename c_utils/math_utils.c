@@ -1,11 +1,11 @@
 #include <math.h>
 
 // Effecient modulo exponentiation
-int pow_mod(int base, int power, int mod) {
+long long pow_mod(long long base, long long power, long long mod) {
     base = base%mod;
     long long res = 1;
     long long cur = base;
-    int prev = 1;
+    long long prev = 1;
     while (power != 0) {
         if (power % 2 == 0) {
             cur *= cur;

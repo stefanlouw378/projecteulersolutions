@@ -1,6 +1,8 @@
 #ifndef PRIMETEST_H
 
 #define PRIMETEST_H
-char primetest(int prime);
+#include <stdbool.h>
+
+bool primetest(long long prime);
 
 #endif
